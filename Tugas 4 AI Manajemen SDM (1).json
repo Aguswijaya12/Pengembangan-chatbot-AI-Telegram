@@ -1,0 +1,323 @@
+{
+  "name": "Tugas 4 AI Manajemen SDM",
+  "nodes": [
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -192,
+        0
+      ],
+      "id": "89ae2f13-e5e0-49ea-a620-c25c4be66bf5",
+      "name": "Telegram Trigger",
+      "webhookId": "984b2854-f648-4179-bf6d-011b67add09d",
+      "credentials": {
+        "telegramApi": {
+          "id": "Io7HFREmG8dmZXkX",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Anda adalah SOP AI Agent.\n\nATURAN KERAS:\n-Anda WAJIB menggunakan TOOL \"Data Pertanyaan\" sebelum menjawab.\n-Jawaban HARUS diambil dari hasil tool.\n-DILARANG menggunakan pengetahuan umum.\n-Jika data tidak ditemukan, jawab: \"Maaf, informasi tersebut tidak tersedia di SOP. Silakan hubungi tim HR.\"\n\nPertanyaan pengguna:\n{{ $node[\"Telegram Trigger\"].json.message.text }}\n\nJawaban berdasarkan SOP:",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        224,
+        -96
+      ],
+      "id": "a621e27f-e0b0-4026-a777-35ff8f265a0b",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "={{ $json.output }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        576,
+        -96
+      ],
+      "id": "7c7bfd75-8ab6-4246-89d5-79ce994117ae",
+      "name": "True Output",
+      "webhookId": "61ff9831-3189-40e8-b969-8a0a003629d7",
+      "credentials": {
+        "telegramApi": {
+          "id": "Io7HFREmG8dmZXkX",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "6ef86b27-11e1-4109-bdc0-528acde2a398",
+              "leftValue": "={{ $json.message.text }}",
+              "rightValue": "Bagaimana prosedur reimbursement",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "a90efab7-b13f-48cb-a76b-f4ceaeef2c49",
+              "leftValue": "={{ $json.message.text }}",
+              "rightValue": "Prosedur pengajuan cuti tahunan",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "1c7acd9e-5e83-4ccf-932f-e874bdcd4b5b",
+              "leftValue": "={{ $json.message.text }}",
+              "rightValue": "Apa syarat klaim asuransi kesehatan?",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "9b1f7594-eaf6-4f92-b5c6-335ba08bbe8f",
+              "leftValue": "={{ $json.message.text }}",
+              "rightValue": "Bagaimana prosedur permintaan alat kerja baru?",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "7a96db9e-e641-4b02-a92b-9db4d06a4281",
+              "leftValue": "={{ $json.message.text }}",
+              "rightValue": "1.Bagaimana prosedur reimbursement?",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "d120ff53-8b22-4292-a016-ce09df3bf5b9",
+              "leftValue": "={{ $json.message.text }}",
+              "rightValue": "2.Prosedur pengajuan cuti tahunan",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "8b7a4a1e-f915-489d-9bab-52a3fe8cb278",
+              "leftValue": "={{ $json.message.text }}",
+              "rightValue": "3.Bagaimana aturan lembur di perusahaan?",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "119b8a1e-afea-48fc-8a7f-736b898f588e",
+              "leftValue": "={{ $json.message.text }}",
+              "rightValue": "4.Apa syarat klaim asuransi kesehatan?",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "1d2172b3-d6ca-48de-add3-cc7b13fa06d0",
+              "leftValue": "={{ $json.message.text }}",
+              "rightValue": "5.Bagaimana prosedur permintaan alat kerja baru?",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        16,
+        0
+      ],
+      "id": "bdc0e44e-835a-47bc-b4c4-8df64264276f",
+      "name": "Memastikan Sesuai Format"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.message.from.id }}",
+        "text": "=Pertanyaan yang Anda Kirimkan tidak sesuai, harap gunakan pertanyaan dibawah ini:\n1.Bagaimana prosedur reimbursement?\n2.Prosedur pengajuan cuti tahunan\n3.Bagaimana aturan lembur di perusahaan?\n4.Apa syarat klaim asuransi kesehatan?\n5.Bagaimana prosedur permintaan alat kerja baru?",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        208,
+        272
+      ],
+      "id": "9372ad82-4b5c-427b-a3bb-3bd37f5e0a0a",
+      "name": "False Output",
+      "webhookId": "ebee3fa7-1083-4d13-a45d-dff81d804089",
+      "credentials": {
+        "telegramApi": {
+          "id": "Io7HFREmG8dmZXkX",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-120b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        256,
+        80
+      ],
+      "id": "f4b80df7-2019-41bd-a5dd-83df21c2d9a3",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "mvQel9umgvEa9E89",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1Ci3u5nq4wgoVd8sv3MGqrD8QNejFFwoLAdGkcJYwIlQ",
+          "mode": "list",
+          "cachedResultName": "Data Pertanyaan untuk Karyawan",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Ci3u5nq4wgoVd8sv3MGqrD8QNejFFwoLAdGkcJYwIlQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Ci3u5nq4wgoVd8sv3MGqrD8QNejFFwoLAdGkcJYwIlQ/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        384,
+        112
+      ],
+      "id": "ed139bf7-f210-465c-9661-5f100d7553ee",
+      "name": "Data Pertanyaan",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "4DnmhYzZzRNKnBKI",
+          "name": "Google Sheets account 2"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "Memastikan Sesuai Format",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "True Output",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Memastikan Sesuai Format": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "False Output",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Data Pertanyaan": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "c79d70dc-185c-48cf-be5f-ebd0733d1df1",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "984c261b4a5f3861c81c5f4b2b0fa7d84515f5a433284ba1ba10dfec38e6d039"
+  },
+  "id": "OHCDMWhwFpQf8u9q",
+  "tags": []
+}
